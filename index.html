@@ -192,6 +192,25 @@
   .wa-float svg{width:32px;height:32px}
   .wa-float:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
   @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.card,.btn,.values li,.wa-float{transition:none}}
+
+  /* Flyers por servicio */
+  .list li a{color:inherit;text-decoration:none;display:inline-block}
+  .list li:has(a){padding:0}
+  .list li a{padding:7px 12px}
+  .list li:hover{border-color:var(--gold);background:rgba(201,162,39,.22)}
+  .card-cta{display:flex;flex-wrap:wrap;gap:10px}
+  .card-cta a.flyers-btn{border-color:var(--line-soft);color:var(--gold-pale);background:rgba(201,162,39,.07)}
+  .svc-panel{display:none;border:1px solid var(--line-soft);border-radius:24px;padding:34px 26px 30px;margin-top:26px;background:linear-gradient(180deg,#171510,var(--black-2));box-shadow:0 10px 28px rgba(0,0,0,.3);scroll-margin-top:84px}
+  .svc-panel.open{display:block}
+  .svc-panel h3{font-family:"Cinzel",serif;font-size:clamp(22px,3.5vw,30px);letter-spacing:.06em;color:#fff;margin:0;text-align:center;font-weight:700}
+  .svc-panel h3::after{content:"";display:block;width:56px;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .svc-panel .svc-sub{text-align:center;color:var(--muted);margin:12px auto 0;max-width:560px;line-height:1.65;font-weight:300}
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.5rem;margin-top:2rem}
+  .svc-grid .flyer-card{background:#0a0a0a;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:1rem;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .svc-grid .flyer-card video,.svc-grid .flyer-card img{width:100%;height:auto;display:block;border-radius:10px;background:#000}
+  .svc-grid .flyer-name{color:#d4af37;text-align:center;margin:.85rem 0 0;font-weight:600;overflow-wrap:anywhere}
+  .svc-empty{text-align:center;color:var(--gold-pale);border:1px dashed var(--line);border-radius:16px;padding:26px 20px;margin-top:2rem;line-height:1.65}
+  .svc-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 </style>
 </head>
 <body>
@@ -250,7 +269,7 @@
   <section id="servicios" aria-labelledby="servicios-title">
     <p class="kicker">Kartal Empresarial</p>
     <h2 id="servicios-title">Mis servicios</h2>
-    <p class="section-lead">Toca el botón de cada servicio y te atiendo directo por WhatsApp.</p>
+    <p class="section-lead">Toca un servicio para ver solo sus flyers, o escríbeme directo por WhatsApp.</p>
 
     <div class="grid">
 
@@ -260,7 +279,7 @@
           <p class="tag">Agencia de viajes online</p>
           <h3>Kartal Travel</h3>
           <p class="desc">Tu agencia de viajes en línea. Estoy preparando los paquetes para subirlos muy pronto — pregúntame por WhatsApp por las opciones para tu próximo viaje.</p>
-          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Kartal%20Travel%2C%20tu%20agencia%20de%20viajes." target="_blank" rel="noopener">Preguntar por viajes →</a></div>
+          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Kartal%20Travel%2C%20tu%20agencia%20de%20viajes." target="_blank" rel="noopener">Preguntar por viajes →</a><a class="flyers-btn" href="#flyers-kartal-travel">Ver flyers</a></div>
         </div>
       </article>
 
@@ -274,7 +293,7 @@
             <img src="img/logo-remax.jpg" alt="Logo de RE/MAX, globo rojo, blanco y azul" loading="lazy" />
             <p>Respaldada por la marca <strong>RE/MAX</strong></p>
           </div>
-          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Kartal%20Inmobiliaria." target="_blank" rel="noopener">Preguntar por propiedades →</a></div>
+          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Kartal%20Inmobiliaria." target="_blank" rel="noopener">Preguntar por propiedades →</a><a class="flyers-btn" href="#flyers-kartal-inmobiliaria">Ver flyers</a></div>
         </div>
       </article>
 
@@ -284,7 +303,7 @@
           <p class="tag">Seguros</p>
           <h3>FORDES</h3>
           <p class="desc">Servicios Integrales de Seguros. Venta de todo tipo de seguros para proteger lo que más te importa: tu familia, tu salud, tu auto y tu patrimonio.</p>
-          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20un%20seguro%20de%20FORDES." target="_blank" rel="noopener">Cotizar un seguro →</a></div>
+          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20un%20seguro%20de%20FORDES." target="_blank" rel="noopener">Cotizar un seguro →</a><a class="flyers-btn" href="#flyers-fordes-seguros">Ver flyers</a></div>
         </div>
       </article>
 
@@ -294,7 +313,7 @@
           <p class="tag">Tienda en Amazon</p>
           <h3>Prestige Kartal</h3>
           <p class="desc">Mi tienda en Amazon, con productos seleccionados. Pregúntame por WhatsApp y te comparto lo disponible.</p>
-          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Prestige%20Kartal%2C%20tu%20tienda%20en%20Amazon." target="_blank" rel="noopener">Ver la tienda →</a></div>
+          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Prestige%20Kartal%2C%20tu%20tienda%20en%20Amazon." target="_blank" rel="noopener">Ver la tienda →</a><a class="flyers-btn" href="#flyers-prestige-kartal">Ver flyers</a></div>
         </div>
       </article>
 
@@ -305,7 +324,7 @@
           <h3>Kartal Pedagogía</h3>
           <p class="desc">Libros digitales de pedagogía para aprender y crecer.</p>
           <ul class="list"><li>Aprende</li><li>Crece</li><li>Logra</li></ul>
-          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesan%20los%20libros%20digitales%20de%20Kartal%20Pedagog%C3%ADa." target="_blank" rel="noopener">Preguntar por libros →</a></div>
+          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesan%20los%20libros%20digitales%20de%20Kartal%20Pedagog%C3%ADa." target="_blank" rel="noopener">Preguntar por libros →</a><a class="flyers-btn" href="#flyers-kartal-pedagogia">Ver flyers</a></div>
         </div>
       </article>
 
@@ -316,22 +335,203 @@
           <h3>Asesora Decrea</h3>
           <p class="desc"><em>Lo hacemos posible.</em> Te asesoro y te acompaño en tus trámites y opciones:</p>
           <ul class="list">
-            <li>Pensiones</li>
-            <li>Altas IMSS</li>
-            <li>Mejoravit</li>
-            <li>Recuperavit</li>
-            <li>Inversiones</li>
-            <li>Ayuda por desempleo</li>
-            <li>Préstamos a pensionados</li>
+            <li><a href="#flyers-pensiones">Pensiones</a></li>
+            <li><a href="#flyers-altas-imss">Altas IMSS</a></li>
+            <li><a href="#flyers-mejoravit">Mejoravit</a></li>
+            <li><a href="#flyers-recuperavit">Recuperavit</a></li>
+            <li><a href="#flyers-inversiones">Inversiones</a></li>
+            <li><a href="#flyers-ayuda-por-desempleo">Ayuda por desempleo</a></li>
+            <li><a href="#flyers-prestamos-a-pensionados">Préstamos a pensionados</a></li>
           </ul>
-          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20la%20asesor%C3%ADa%20de%20Decrea." target="_blank" rel="noopener">Pedir asesoría →</a></div>
+          <div class="card-cta"><a href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20la%20asesor%C3%ADa%20de%20Decrea." target="_blank" rel="noopener">Pedir asesoría →</a><a class="flyers-btn" href="#flyers-decrea">Ver flyers</a></div>
         </div>
       </article>
 
     </div>
   </section>
 
-  <section id="flyers" aria-labelledby="flyers-title">   <style>     #flyers .flyers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.5rem;margin-top:2rem}     #flyers .flyer-card{background:#0a0a0a;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:1rem;box-shadow:0 10px 30px rgba(0,0,0,.45)}     #flyers .flyer-card video,#flyers .flyer-card img{width:100%;height:auto;display:block;border-radius:10px;background:#000}     #flyers .flyer-name{color:#d4af37;text-align:center;margin:.85rem 0 0;font-weight:600;overflow-wrap:anywhere}   </style>   <p class="kicker">Kartal Empresarial</p>   <h2 id="flyers-title">Mis flyers</h2>   <div class="flyers-grid" id="flyers-grid" aria-live="polite"></div>   <script>   (function(){     var grid=document.getElementById('flyers-grid');     var excluded={'index.html':1,'app.html':1,'manifest.json':1,'robots.txt':1,'sitemap.xml':1,'sw.js':1};     var videoExt={mp4:1,webm:1,mov:1};     var imageExt={jpg:1,jpeg:1,png:1,webp:1,gif:1};     function ext(name){var p=name.toLowerCase().split('.');return p.length>1?p.pop():'';}     function render(items){       grid.innerHTML='';       items.forEach(function(item){         var card=document.createElement('article');card.className='flyer-card';         var media;         if(videoExt[ext(item.name)]){media=document.createElement('video');media.controls=true;media.playsInline=true;media.preload='metadata';media.setAttribute('aria-label',item.name);}         else{media=document.createElement('img');media.alt=item.name;media.loading='lazy';}         media.src=item.url;card.appendChild(media);         var label=document.createElement('p');label.className='flyer-name';label.textContent=item.name.replace(/\.[^.]+$/,'');card.appendChild(label);         grid.appendChild(card);       });     }     function fallback(){render([{name:'VIDEO SISAL.mp4',url:'VIDEO%20SISAL.mp4'}]);}     function load(url){       return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){         if(!r.ok)throw new Error('GitHub API '+r.status);         return r.json();       }).then(function(data){return Array.isArray(data)?data:[];});     }     Promise.allSettled([       load('https://api.github.com/repos/kartalempresarialmx/kartal-empresarial/contents'),       load('https://api.github.com/repos/kartalempresarialmx/kartal-empresarial/contents/flyers')     ]).then(function(results){       var files=[];       results.forEach(function(result){if(result.status==='fulfilled')files=files.concat(result.value);});       var items=files.filter(function(file){         return file && file.type==='file' && file.name && !excluded[file.name.toLowerCase()] && !(file.path&&file.path.indexOf('img/')===0) && (videoExt[ext(file.name)]||imageExt[ext(file.name)]);       }).map(function(file){         return {name:file.name,url:file.download_url||('https://kartalempresarialmx.github.io/kartal-empresarial/'+file.path.split('/').map(encodeURIComponent).join('/'))};       }).sort(function(a,b){return a.name.localeCompare(b.name,'es',{numeric:true,sensitivity:'base'});});       if(items.length)render(items);else fallback();     }).catch(fallback);   })();   </script> </section>  <section id="identidad" aria-labelledby="identidad-title">
+  <section id="flyers" aria-labelledby="flyers-title">   <style>     #flyers .flyers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1.5rem;margin-top:2rem}     #flyers .flyer-card{background:#0a0a0a;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:1rem;box-shadow:0 10px 30px rgba(0,0,0,.45)}     #flyers .flyer-card video,#flyers .flyer-card img{width:100%;height:auto;display:block;border-radius:10px;background:#000}     #flyers .flyer-name{color:#d4af37;text-align:center;margin:.85rem 0 0;font-weight:600;overflow-wrap:anywhere}   </style>   <p class="kicker">Kartal Empresarial</p>   <h2 id="flyers-title">Mis flyers</h2>   <div class="flyers-grid" id="flyers-grid" aria-live="polite"></div>   <script>   (function(){     var grid=document.getElementById('flyers-grid');     var excluded={'index.html':1,'app.html':1,'manifest.json':1,'robots.txt':1,'sitemap.xml':1,'sw.js':1};     var videoExt={mp4:1,webm:1,mov:1};     var imageExt={jpg:1,jpeg:1,png:1,webp:1,gif:1};     function ext(name){var p=name.toLowerCase().split('.');return p.length>1?p.pop():'';}     function render(items){       grid.innerHTML='';       items.forEach(function(item){         var card=document.createElement('article');card.className='flyer-card';         var media;         if(videoExt[ext(item.name)]){media=document.createElement('video');media.controls=true;media.playsInline=true;media.preload='metadata';media.setAttribute('aria-label',item.name);}         else{media=document.createElement('img');media.alt=item.name;media.loading='lazy';}         media.src=item.url;card.appendChild(media);         var label=document.createElement('p');label.className='flyer-name';label.textContent=item.name.replace(/\.[^.]+$/,'');card.appendChild(label);         grid.appendChild(card);       });     }     function fallback(){render([{name:'VIDEO SISAL.mp4',url:'VIDEO%20SISAL.mp4'}]);}     function load(url){       return fetch(url,{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){         if(!r.ok)throw new Error('GitHub API '+r.status);         return r.json();       }).then(function(data){return Array.isArray(data)?data:[];});     }     Promise.allSettled([       load('https://api.github.com/repos/kartalempresarialmx/kartal-empresarial/contents'),       load('https://api.github.com/repos/kartalempresarialmx/kartal-empresarial/contents/flyers')     ]).then(function(results){       var files=[];       results.forEach(function(result){if(result.status==='fulfilled')files=files.concat(result.value);});       var items=files.filter(function(file){         return file && file.type==='file' && file.name && !excluded[file.name.toLowerCase()] && !(file.path&&file.path.indexOf('img/')===0) && (videoExt[ext(file.name)]||imageExt[ext(file.name)]);       }).map(function(file){         return {name:file.name,url:file.download_url||('https://kartalempresarialmx.github.io/kartal-empresarial/'+file.path.split('/').map(encodeURIComponent).join('/'))};       }).sort(function(a,b){return a.name.localeCompare(b.name,'es',{numeric:true,sensitivity:'base'});});       if(items.length)render(items);else fallback();     }).catch(fallback);   })();   </script> </section>
+  <section id="flyers-por-servicio" aria-labelledby="flyers-servicio-title">
+    <p class="kicker">Kartal Empresarial</p>
+    <h2 id="flyers-servicio-title">Flyers por servicio</h2>
+    <p class="section-lead">Toca el botón de un servicio y aquí se abren solo los flyers de ese tema.</p>
+
+    <div class="svc-panel" id="flyers-pensiones" data-folder="flyers/pensiones" aria-labelledby="flyers-pensiones-title">
+      <p class="kicker">Asesoría Decrea</p>
+      <h3 id="flyers-pensiones-title">Flyers de Pensiones</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Pensiones.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Pensiones." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-altas-imss" data-folder="flyers/altas-imss" aria-labelledby="flyers-altas-imss-title">
+      <p class="kicker">Asesoría Decrea</p>
+      <h3 id="flyers-altas-imss-title">Flyers de Altas IMSS</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Altas IMSS.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Altas%20IMSS." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-mejoravit" data-folder="flyers/mejoravit" aria-labelledby="flyers-mejoravit-title">
+      <p class="kicker">Asesoría Decrea</p>
+      <h3 id="flyers-mejoravit-title">Flyers de Mejoravit</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Mejoravit.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Mejoravit." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-recuperavit" data-folder="flyers/recuperavit" aria-labelledby="flyers-recuperavit-title">
+      <p class="kicker">Asesoría Decrea</p>
+      <h3 id="flyers-recuperavit-title">Flyers de Recuperavit</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Recuperavit.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Recuperavit." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-inversiones" data-folder="flyers/inversiones" aria-labelledby="flyers-inversiones-title">
+      <p class="kicker">Asesoría Decrea</p>
+      <h3 id="flyers-inversiones-title">Flyers de Inversiones</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Inversiones.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Inversiones." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-ayuda-por-desempleo" data-folder="flyers/ayuda-por-desempleo" aria-labelledby="flyers-ayuda-por-desempleo-title">
+      <p class="kicker">Asesoría Decrea</p>
+      <h3 id="flyers-ayuda-por-desempleo-title">Flyers de Ayuda por desempleo</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Ayuda por desempleo.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Ayuda%20por%20desempleo." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-prestamos-a-pensionados" data-folder="flyers/prestamos-a-pensionados" aria-labelledby="flyers-prestamos-a-pensionados-title">
+      <p class="kicker">Asesoría Decrea</p>
+      <h3 id="flyers-prestamos-a-pensionados-title">Flyers de Préstamos a pensionados</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Préstamos a pensionados.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Préstamos%20a%20pensionados." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-kartal-travel" data-folder="flyers/kartal-travel" aria-labelledby="flyers-kartal-travel-title">
+      <p class="kicker">Agencia de viajes online</p>
+      <h3 id="flyers-kartal-travel-title">Flyers de Kartal Travel</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Kartal Travel.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Kartal%20Travel." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-kartal-inmobiliaria" data-folder="flyers/kartal-inmobiliaria" aria-labelledby="flyers-kartal-inmobiliaria-title">
+      <p class="kicker">Asesora inmobiliaria</p>
+      <h3 id="flyers-kartal-inmobiliaria-title">Flyers de Kartal Inmobiliaria</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Kartal Inmobiliaria.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Kartal%20Inmobiliaria." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-fordes-seguros" data-folder="flyers/fordes-seguros" aria-labelledby="flyers-fordes-seguros-title">
+      <p class="kicker">Seguros</p>
+      <h3 id="flyers-fordes-seguros-title">Flyers de FORDES Seguros</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de FORDES Seguros.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20FORDES%20Seguros." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-prestige-kartal" data-folder="flyers/prestige-kartal" aria-labelledby="flyers-prestige-kartal-title">
+      <p class="kicker">Tienda en Amazon</p>
+      <h3 id="flyers-prestige-kartal-title">Flyers de Prestige Kartal</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Prestige Kartal.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Prestige%20Kartal." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-kartal-pedagogia" data-folder="flyers/kartal-pedagogia" aria-labelledby="flyers-kartal-pedagogia-title">
+      <p class="kicker">Libros digitales</p>
+      <h3 id="flyers-kartal-pedagogia-title">Flyers de Kartal Pedagogía</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Kartal Pedagogía.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Kartal%20Pedagogía." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+    <div class="svc-panel" id="flyers-decrea" data-folder="flyers/decrea" aria-labelledby="flyers-decrea-title">
+      <p class="kicker">Asesoría Decrea</p>
+      <h3 id="flyers-decrea-title">Flyers de Asesora Decrea</h3>
+      <p class="svc-sub">Aquí ves solo los flyers de Asesora Decrea.</p>
+      <div class="svc-grid" aria-live="polite"></div>
+      <div class="svc-actions">
+        <a class="btn btn-wa" href="https://wa.me/528338500775?text=Hola%20Damaris%2C%20me%20interesa%20Asesora%20Decrea." target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        <a class="btn btn-outline" href="#servicios">Ver todos los servicios</a>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var videoExt={mp4:1,webm:1,mov:1}, imageExt={jpg:1,jpeg:1,png:1,webp:1,gif:1};
+    function ext(n){var p=n.toLowerCase().split('.');return p.length>1?p.pop():'';}
+    function loadPanel(panel){
+      if(panel.dataset.loaded)return; panel.dataset.loaded='1';
+      var grid=panel.querySelector('.svc-grid');
+      var name=panel.querySelector('h3').textContent.replace('Flyers de ','');
+      fetch('https://api.github.com/repos/kartalempresarialmx/kartal-empresarial/contents/'+panel.dataset.folder,{headers:{'Accept':'application/vnd.github+json'}})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(data){
+        var items=(Array.isArray(data)?data:[]).filter(function(f){return f&&f.type==='file'&&(videoExt[ext(f.name)]||imageExt[ext(f.name)]);})
+          .sort(function(a,b){return a.name.localeCompare(b.name,'es',{numeric:true,sensitivity:'base'});});
+        if(!items.length)throw new Error('empty');
+        items.forEach(function(item){
+          var card=document.createElement('article');card.className='flyer-card';
+          var media;
+          if(videoExt[ext(item.name)]){media=document.createElement('video');media.controls=true;media.playsInline=true;media.preload='metadata';}
+          else{media=document.createElement('img');media.alt=item.name;media.loading='lazy';}
+          media.src=item.download_url||('https://kartalempresarialmx.github.io/kartal-empresarial/'+item.path.split('/').map(encodeURIComponent).join('/'));
+          card.appendChild(media);
+          var label=document.createElement('p');label.className='flyer-name';label.textContent=item.name.replace(/\.[^.]+$/,'');card.appendChild(label);
+          grid.appendChild(card);
+        });
+      }).catch(function(){
+        var empty=document.createElement('p');empty.className='svc-empty';
+        empty.textContent='Muy pronto subiré aquí los flyers de '+name+'. Mientras tanto, pregúntame por WhatsApp y te atiendo con gusto.';
+        grid.appendChild(empty);
+      });
+    }
+    function openFromHash(scroll){
+      var id=(location.hash||'').slice(1);
+      var panel=document.getElementById(id);
+      var isPanel=panel&&panel.classList.contains('svc-panel');
+      document.querySelectorAll('.svc-panel').forEach(function(p){p.classList.toggle('open',isPanel?p===panel:p.id==='flyers-pensiones');});
+      var open=document.querySelector('.svc-panel.open');
+      if(open)loadPanel(open);
+      if(isPanel&&scroll)panel.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    window.addEventListener('hashchange',function(){openFromHash(true);});
+    openFromHash(false);
+  })();
+  </script>
+
+  <section id="identidad" aria-labelledby="identidad-title">
     <p class="kicker">Kartal Empresarial</p>
     <h2 id="identidad-title">Nuestra identidad</h2>
     <p class="section-lead">Excelencia, confianza y visión empresarial.</p>
